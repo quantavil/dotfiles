@@ -13,6 +13,7 @@ firefox
 greetd-dms-greeter-bin
 kensaku-bin
 noctalia
+orca-ide-bin
 postgresql
 qbittorrent
 sddm
