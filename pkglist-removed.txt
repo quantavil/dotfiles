@@ -15,6 +15,7 @@ kensaku-bin
 noctalia
 orca-ide-bin
 postgresql
+prism-download-manager-bin
 qbittorrent
 sddm
 velotype-bin
