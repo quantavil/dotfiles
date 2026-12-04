@@ -13,4 +13,3 @@ penguin-mail-bin
 qt6ct-kde
 t3code-bin
 visual-studio-code-bin
-youwee-bin

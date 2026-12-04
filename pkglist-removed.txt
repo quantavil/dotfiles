@@ -22,4 +22,5 @@ velotype-bin
 vivaldi
 vivaldi-ffmpeg-codecs
 vlc-plugins-all
+youwee-bin
 zed
