@@ -1,7 +1,8 @@
-// INSTANT gaming mouse runs at high DPI: flat profile, slowed down.
+// INSTANT gaming mouse runs at high DPI: flat profile, 1:1 speed.
+// Raise accel-speed (e.g. 0.2) if the pointer still feels slow, lower it if twitchy.
 input {
     mouse {
         accel-profile "flat"
-        accel-speed -0.6
+        accel-speed 0.0
     }
 }
