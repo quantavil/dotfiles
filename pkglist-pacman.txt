@@ -223,6 +223,7 @@ tailscale
 tesseract
 tesseract-data-eng
 texinfo
+tmux
 tokei
 ttf-bitstream-vera
 ttf-dejavu
