@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Toggle Niri between global Floating mode and default Scrolling mode."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+MODE_FILE = Path.home() / ".config/niri/mode.kdl"
+RUNTIME_DIR = Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp")
+KEEP_FILE = RUNTIME_DIR / "niri-keep-floating-ids"
+
+FLOATING_RULE = (
+    "// Managed by niri-mode-toggle — do not track in chezmoi.\n"
+    "window-rule {\n"
+    "    open-floating true\n"
+    "}\n"
+)
+
+ALWAYS_FLOATING_APP_IDS = re.compile(
+    r"^(?:dev\.duxlabs\.shell|com\.danklinux\.dms|org\.gnome\.Calculator|"
+    r"gnome-calculator|galculator|blueman-manager|xdg-desktop-portal|"
+    r"xdg-desktop-portal-gtk|zoom)$"
+)
+ALWAYS_FLOATING_TITLES = re.compile(
+    r"^(?:Picture-in-Picture|Picture in picture|notificationtoasts_\d+_desktop)$"
+)
+
+
+def niri_windows() -> list[dict]:
+    """Return currently open Niri windows from IPC."""
+    out = subprocess.check_output(["niri", "msg", "-j", "windows"], text=True)
+    return json.loads(out)
+
+
+def niri_action(*args: str) -> None:
+    """Run a niri IPC action, ignoring per-window races if a window closes."""
+    subprocess.run(["niri", "msg", "action", *args], check=False)
+
+
+def current_mode() -> str:
+    """Return 'floating' if mode.kdl sets open-floating true, else 'scrolling'."""
+    if MODE_FILE.exists() and "open-floating true" in MODE_FILE.read_text():
+        return "floating"
+    return "scrolling"
+
+
+def is_always_floating(win: dict) -> bool:
+    """Return True for system/overlay windows that should never be tiled."""
+    app_id = win.get("app_id") or ""
+    title = win.get("title") or ""
+    return bool(
+        ALWAYS_FLOATING_APP_IDS.match(app_id)
+        or ALWAYS_FLOATING_TITLES.match(title)
+    )
+
+
+def notify(body: str, icon: str) -> None:
+    """Send a desktop notification via DMS, falling back to notify-send."""
+    res = subprocess.run(
+        ["dms", "notify", "Niri Layout", body, "--icon", icon],
+        check=False,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    if res.returncode != 0:
+        subprocess.run(
+            ["notify-send", "Niri Layout", body],
+            check=False,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+
+
+def set_floating() -> None:
+    """Enable global floating rule and float all currently tiled windows."""
+    was_floating = current_mode() == "floating"
+    windows = niri_windows()
+    focused_id = next((w["id"] for w in windows if w.get("is_focused")), None)
+
+    if not was_floating or not KEEP_FILE.exists():
+        keep_ids = [str(w["id"]) for w in windows if w.get("is_floating")]
+        KEEP_FILE.write_text("\n".join(keep_ids) + ("\n" if keep_ids else ""))
+
+    MODE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    MODE_FILE.write_text(FLOATING_RULE)
+
+    for win in windows:
+        if not win.get("is_floating"):
+            niri_action("move-window-to-floating", "--id", str(win["id"]))
+
+    if focused_id is not None:
+        niri_action("focus-window", "--id", str(focused_id))
+
+    notify("Floating Mode enabled (Mod+F12 to switch back)", "view-restore")
+
+
+def set_scrolling() -> None:
+    """Clear global floating rule and tile non-exception floating windows."""
+    windows = niri_windows()
+    focused_id = next((w["id"] for w in windows if w.get("is_focused")), None)
+
+    keep_ids: set[int] = set()
+    if KEEP_FILE.exists():
+        for line in KEEP_FILE.read_text().splitlines():
+            if line.strip().isdigit():
+                keep_ids.add(int(line.strip()))
+
+    MODE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    MODE_FILE.write_text("// Managed by niri-mode-toggle — scrolling mode.\n")
+
+    for win in windows:
+        wid = win["id"]
+        if win.get("is_floating") and wid not in keep_ids and not is_always_floating(win):
+            niri_action("move-window-to-tiling", "--id", str(wid))
+
+    KEEP_FILE.unlink(missing_ok=True)
+
+    if focused_id is not None:
+        niri_action("focus-window", "--id", str(focused_id))
+
+    notify("Scrolling Mode enabled (Mod+F12 for Floating)", "view-column")
+
+
+def main() -> int:
+    arg = sys.argv[1] if len(sys.argv) > 1 else "toggle"
+    mode = current_mode()
+
+    if arg == "status":
+        print(mode)
+        return 0
+    if arg == "floating":
+        set_floating()
+        return 0
+    if arg == "scrolling":
+        set_scrolling()
+        return 0
+    if arg == "toggle":
+        if mode == "floating":
+            set_scrolling()
+        else:
+            set_floating()
+        return 0
+
+    print(f"Usage: {sys.argv[0]} [toggle|floating|scrolling|status]", file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

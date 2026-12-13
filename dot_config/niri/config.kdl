@@ -132,7 +132,8 @@ environment {
 hotkey-overlay {
     skip-at-startup
 }
-prefer-no-csd
+// Uncomment to ask CSD-capable apps to hide titlebars and window buttons.
+//prefer-no-csd
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 animations {
     workspace-switch {
@@ -274,6 +275,11 @@ binds {
     // Smooth mouse wheel column scrolling with cooldown
     Mod+WheelScrollRight cooldown-ms=150 { focus-column-right; }
     Mod+WheelScrollLeft  cooldown-ms=150 { focus-column-left; }
+
+    // Floating / Scrolling mode toggle and floating window ergonomics
+    Mod+F12       hotkey-overlay-title="Toggle Floating / Scrolling Mode" { spawn "niri-mode-toggle"; }
+    Mod+Alt+F     hotkey-overlay-title="Maximize Floating Window to Edges" { maximize-window-to-edges; }
+    Mod+Alt+Space hotkey-overlay-title="Center Floating Window" { center-window; }
 }
 
 // Mouse override, included after dms/input.kdl so it wins over DMS defaults.
@@ -281,3 +287,6 @@ include "mouse.kdl"
 
 // Per-application layout overrides, included last so they win.
 include optional=true "app-windowrules.kdl"
+
+// Runtime-managed Floating/Scrolling override (written by niri-mode-toggle, untracked in chezmoi).
+include optional=true "mode.kdl"
