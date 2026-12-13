@@ -9,7 +9,6 @@ misterdownloadmanager-bin
 nautilus-admin-gtk4
 nautilus-open-any-terminal
 openidea-bin
-penguin-mail-bin
 qt6ct-kde
 t3code-bin
 visual-studio-code-bin

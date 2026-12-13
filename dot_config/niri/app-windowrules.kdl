@@ -1,6 +1,6 @@
-// Apps that always open as a normal 2/3-width tiled column instead of the
-// 0.5 global default. The Craft apps also restore their own maximized state on
-// launch, so maximize/fullscreen requests are refused for the whole list.
+// Apps that open at full width (1.0) instead of the 0.5 global default.
+// The Craft apps also restore their own maximized state on launch, so
+// maximize/fullscreen requests are refused for this group.
 // Add one `match app-id=` line per app; find the id with `niri msg windows`
 // while the app is open (field "App ID"). Keep each pattern anchored to the
 // full id to avoid false matches. All match lines in a rule are a logical OR.
@@ -12,17 +12,29 @@ window-rule {
     match app-id=r#"^ai\.storyteller\.wordcraft$"#
     match app-id=r#"^md\.obsidian\.Obsidian$"#
     match app-id=r#"^zen$"#
-    default-column-width { proportion 0.66667; }
+    exclude is-floating=true
+    default-column-width { proportion 1.0; }
     open-maximized false
     open-fullscreen false
 }
 
-// Chromium and CloakBrowser (the ImpexCube agent browser) both report app id chromium-browser.
-// They open full width, not the 0.5 global default.
+// Browsers, IDEs, diff/RE tools, recording, and system monitor: open full width (1.0).
+// Auto-floated child dialogs and popups are excluded so they keep their natural size.
 window-rule {
     match app-id=r#"^chromium-browser$"#
+    match app-id=r#"^org\.ladybird\.Ladybird$"#
+    match app-id=r#"^code$"#
+    match app-id=r#"^com\.microsoft\.VSCode$"#
+    match app-id=r#"^com\.t3tools\.T3Code$"#
+    match app-id=r#"^t3code$"#
+    match app-id=r#"^ghidra-Ghidra$"#
+    match app-id=r#"^org\.gnome\.Meld$"#
+    match app-id=r#"^com\.obsproject\.Studio$"#
+    match app-id=r#"^obs$"#
+    match app-id=r#"^io\.missioncenter\.MissionCenter$"#
+    exclude is-floating=true
     default-column-width { proportion 1.0; }
 }
 
-// Add further 2/3-width apps as extra match lines in the first rule above, for example:
+// Add further full-width apps as extra match lines above, for example:
 //     match app-id=r#"^org\.example\.app$"#
