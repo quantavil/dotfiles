@@ -11,4 +11,5 @@ nautilus-open-any-terminal
 openidea-bin
 qt6ct-kde
 t3code-bin
+universal-android-debloater-bin
 visual-studio-code-bin
