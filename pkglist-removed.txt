@@ -2,6 +2,7 @@
 # them (pacman -Rns) when installed. Only names listed here are ever removed.
 # One package per line.
 adguardhome
+anydesk-bin
 bind
 chatgpt-desktop-bin
 chromium

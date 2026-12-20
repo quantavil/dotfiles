@@ -10,6 +10,7 @@ nautilus-admin-gtk4
 nautilus-open-any-terminal
 openidea-bin
 qt6ct-kde
+rustdesk-bin
 t3code-bin
 universal-android-debloater-bin
 visual-studio-code-bin
