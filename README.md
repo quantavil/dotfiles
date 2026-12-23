@@ -2,25 +2,14 @@
 
 Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
 
-## Quick Restore (Fresh Install / Distro Hop)
+## Restore (fresh install / distro hop)
 
-Since this is a **public repository**, you can immediately initialize and apply your environment on any machine without authenticating first:
+Public repository, no authentication needed:
 
-### Method 1: Using Chezmoi (Recommended)
 ```bash
 sudo pacman -S --needed chezmoi
 chezmoi init --apply quantavil
-```
-
-### Method 2: Single-line curl installer (No pacman needed first)
-```bash
-sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply quantavil
-```
-
-### Reinstalling System Packages (Arch / CachyOS)
-```bash
-pkg-sync --dry-run   # preview repo, GPU, AUR and flatpak packages
-pkg-sync             # apply
+pkg-sync --dry-run   # preview, then: pkg-sync
 ```
 
 ---
@@ -89,4 +78,3 @@ systemctl --user enable --now mise-upgrade.timer
 
 Only configuration and units are tracked. Mise downloads, extracted binaries,
 generated links/caches and integration state are not copied into the repository.
-The previous tar updater and app-specific update tasks/wrappers are retired.

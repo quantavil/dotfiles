@@ -35,6 +35,3 @@ window-rule {
     exclude is-floating=true
     default-column-width { proportion 1.0; }
 }
-
-// Add further full-width apps as extra match lines above, for example:
-//     match app-id=r#"^org\.example\.app$"#

@@ -59,11 +59,12 @@ echo "remove:          ${to_remove:-none}"
 grep -qx "org.ladybird.Ladybird" <<<"$fp_missing" && \
   flatpak remote-add --user --if-not-exists ladybird https://flatpak.ladybird.org/ladybird.flatpakrepo 2>/dev/null
 
+# Removals first: a tombstoned package may conflict with its replacement.
+# shellcheck disable=SC2086
+[ -n "$to_remove" ] && { pkexec /usr/bin/pacman -Rns --noconfirm $to_remove || echo "pkg-sync: removal failed" >&2; }
 # shellcheck disable=SC2086
 [ -n "$missing" ] && { pkexec /usr/bin/pacman -S --needed --noconfirm $missing || echo "pkg-sync: repo install failed" >&2; }
 # shellcheck disable=SC2086
 [ -n "$aur_missing" ] && { shelly install aur --needed -n $aur_missing || echo "pkg-sync: AUR install failed" >&2; }
 for app in $fp_missing; do flatpak install --user -y "$app" || echo "pkg-sync: flatpak $app failed" >&2; done
-# shellcheck disable=SC2086
-[ -n "$to_remove" ] && { pkexec /usr/bin/pacman -Rns --noconfirm $to_remove || echo "pkg-sync: removal failed" >&2; }
 exit 0

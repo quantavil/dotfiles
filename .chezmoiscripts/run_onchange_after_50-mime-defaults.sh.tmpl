@@ -13,104 +13,62 @@ set -eu
 # lookups (CloakBrowser and friends ship as chezmoi-managed .desktop files).
 update-desktop-database "$HOME/.local/share/applications" >/dev/null 2>&1 || true
 
-have_desktop() {
-    [ -f "/usr/share/applications/$1" ] || [ -f "$HOME/.local/share/applications/$1" ]
-}
-
+# usage: set_default APP.desktop MIME...
 set_default() {
-    mime=$1
-    app=$2
-    have_desktop "$app" || return 0
-    xdg-mime default "$app" "$mime"
+    app=$1
+    shift
+    [ -f "/usr/share/applications/$app" ] || [ -f "$HOME/.local/share/applications/$app" ] || return 0
+    xdg-mime default "$app" "$@"
 }
 
-while IFS='=' read -r mime app; do
-    [ -n "$mime" ] || continue
-    set_default "$mime" "$app"
-done <<'MIMES'
-text/html=zen.desktop
-x-scheme-handler/http=zen.desktop
-x-scheme-handler/https=zen.desktop
-x-scheme-handler/about=zen.desktop
-x-scheme-handler/unknown=zen.desktop
-application/xhtml+xml=zen.desktop
-inode/directory=org.gnome.Nautilus.desktop
-application/pdf=ai.storyteller.pdfcraft.desktop
-x-scheme-handler/geo=google-maps-geo-handler.desktop
-application/x-shellscript=com.microsoft.VSCode.desktop
-application/json=com.microsoft.VSCode.desktop
-application/javascript=com.microsoft.VSCode.desktop
-application/typescript=com.microsoft.VSCode.desktop
-application/x-code-workspace=com.microsoft.VSCode.desktop
-application/x-ipynb+json=com.microsoft.VSCode.desktop
-application/x-jupyter-notebook=com.microsoft.VSCode.desktop
-application/yaml=com.microsoft.VSCode.desktop
-application/toml=com.microsoft.VSCode.desktop
-application/sql=com.microsoft.VSCode.desktop
-application/xml=com.microsoft.VSCode.desktop
-application/x-ruby=com.microsoft.VSCode.desktop
-application/x-perl=com.microsoft.VSCode.desktop
-application/x-php=com.microsoft.VSCode.desktop
-application/vnd.dart=com.microsoft.VSCode.desktop
-application/vnd.ms-excel=ai.storyteller.gridcraft.desktop
-application/vnd.ms-excel.sheet.macroEnabled.12=ai.storyteller.gridcraft.desktop
-application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=ai.storyteller.gridcraft.desktop
-application/vnd.openxmlformats-officedocument.wordprocessingml.document=ai.storyteller.wordcraft.desktop
-application/msword=ai.storyteller.wordcraft.desktop
-application/vnd.oasis.opendocument.spreadsheet=ai.storyteller.gridcraft.desktop
-application/vnd.openxmlformats-officedocument.presentationml.presentation=ai.storyteller.deckcraft.desktop
-application/vnd.openxmlformats-officedocument.presentationml.template=ai.storyteller.deckcraft.desktop
-application/vnd.openxmlformats-officedocument.presentationml.slideshow=ai.storyteller.deckcraft.desktop
-application/vnd.ms-powerpoint=ai.storyteller.deckcraft.desktop
-application/vnd.oasis.opendocument.presentation=ai.storyteller.deckcraft.desktop
-text/plain=com.microsoft.VSCode.desktop
-text/markdown=com.microsoft.VSCode.desktop
-text/x-markdown=com.microsoft.VSCode.desktop
-text/csv=com.microsoft.VSCode.desktop
-text/css=com.microsoft.VSCode.desktop
-text/xml=com.microsoft.VSCode.desktop
-text/tab-separated-values=com.microsoft.VSCode.desktop
-text/javascript=com.microsoft.VSCode.desktop
-text/english=com.microsoft.VSCode.desktop
-text/x-makefile=com.microsoft.VSCode.desktop
-text/x-moc=com.microsoft.VSCode.desktop
-text/x-tcl=com.microsoft.VSCode.desktop
-text/x-tex=com.microsoft.VSCode.desktop
-text/x-c=com.microsoft.VSCode.desktop
-text/x-c++=com.microsoft.VSCode.desktop
-text/x-csharp=com.microsoft.VSCode.desktop
-text/x-java=com.microsoft.VSCode.desktop
-text/x-go=com.microsoft.VSCode.desktop
-text/rust=com.microsoft.VSCode.desktop
-text/x-kotlin=com.microsoft.VSCode.desktop
-text/x-lua=com.microsoft.VSCode.desktop
-text/x-scala=com.microsoft.VSCode.desktop
-text/x-python=com.microsoft.VSCode.desktop
-text/x-qml=com.microsoft.VSCode.desktop
-text/x-patch=com.microsoft.VSCode.desktop
-text/x-diff=com.microsoft.VSCode.desktop
-text/x-dockerfile=com.microsoft.VSCode.desktop
-image/avif=org.gnome.Loupe.desktop
-image/bmp=org.gnome.Loupe.desktop
-image/gif=org.gnome.Loupe.desktop
-image/heif=org.gnome.Loupe.desktop
-image/jpeg=org.gnome.Loupe.desktop
-image/png=org.gnome.Loupe.desktop
-image/svg+xml=org.gnome.Loupe.desktop
-image/webp=org.gnome.Loupe.desktop
-audio/aac=io.bassi.Amberol.desktop
-audio/mpeg=io.bassi.Amberol.desktop
-audio/ogg=io.bassi.Amberol.desktop
-audio/wav=io.bassi.Amberol.desktop
-audio/webm=io.bassi.Amberol.desktop
-audio/flac=io.bassi.Amberol.desktop
-audio/mp3=io.bassi.Amberol.desktop
-audio/opus=io.bassi.Amberol.desktop
-audio/x-flac=io.bassi.Amberol.desktop
-audio/x-m4a=io.bassi.Amberol.desktop
-audio/x-wav=io.bassi.Amberol.desktop
-audio/x-opus+ogg=io.bassi.Amberol.desktop
-MIMES
+set_default zen.desktop \
+    text/html x-scheme-handler/http x-scheme-handler/https \
+    x-scheme-handler/about x-scheme-handler/unknown application/xhtml+xml
+
+set_default org.gnome.Nautilus.desktop \
+    inode/directory
+
+set_default ai.storyteller.pdfcraft.desktop \
+    application/pdf
+
+set_default google-maps-geo-handler.desktop \
+    x-scheme-handler/geo
+
+set_default com.microsoft.VSCode.desktop \
+    application/x-shellscript application/json application/javascript \
+    application/typescript application/x-code-workspace \
+    application/x-ipynb+json application/x-jupyter-notebook application/yaml \
+    application/toml application/sql application/xml application/x-ruby \
+    application/x-perl application/x-php application/vnd.dart text/plain \
+    text/markdown text/x-markdown text/csv text/css text/xml \
+    text/tab-separated-values text/javascript text/english text/x-makefile \
+    text/x-moc text/x-tcl text/x-tex text/x-c text/x-c++ text/x-csharp \
+    text/x-java text/x-go text/rust text/x-kotlin text/x-lua text/x-scala \
+    text/x-python text/x-qml text/x-patch text/x-diff text/x-dockerfile
+
+set_default ai.storyteller.gridcraft.desktop \
+    application/vnd.ms-excel application/vnd.ms-excel.sheet.macroEnabled.12 \
+    application/vnd.openxmlformats-officedocument.spreadsheetml.sheet \
+    application/vnd.oasis.opendocument.spreadsheet
+
+set_default ai.storyteller.wordcraft.desktop \
+    application/vnd.openxmlformats-officedocument.wordprocessingml.document \
+    application/msword
+
+set_default ai.storyteller.deckcraft.desktop \
+    application/vnd.openxmlformats-officedocument.presentationml.presentation \
+    application/vnd.openxmlformats-officedocument.presentationml.template \
+    application/vnd.openxmlformats-officedocument.presentationml.slideshow \
+    application/vnd.ms-powerpoint \
+    application/vnd.oasis.opendocument.presentation
+
+set_default org.gnome.Loupe.desktop \
+    image/avif image/bmp image/gif image/heif image/jpeg image/png \
+    image/svg+xml image/webp
+
+set_default io.bassi.Amberol.desktop \
+    audio/aac audio/mpeg audio/ogg audio/wav audio/webm audio/flac audio/mp3 \
+    audio/opus audio/x-flac audio/x-m4a audio/x-wav audio/x-opus+ogg
 
 # Telegram-style handlers come from install-generated desktop files.
 for scheme in tg tonsite; do
@@ -121,4 +79,3 @@ for scheme in tg tonsite; do
         xdg-mime default "$(basename "$file")" "x-scheme-handler/$scheme"
     fi
 done
-

@@ -40,7 +40,7 @@ Guidance for AI agents operating on CachyOS (Niri + DankMaterialShell), managed 
 
 - **Shell/Terminal**: Fish (`~/.config/fish/`, user binaries via `conf.d/05-local-bin.fish`); Rio (`~/.config/rio/config.toml`, MesloLGS Nerd Font Mono, opacity handled by Niri).
 - **Apps**: Zen (`zen-browser-bin`) is the browser; CloakBrowser is the automation browser. Micro is `EDITOR`/`VISUAL`; VS Code for `.ipynb`/`.code-workspace` and code projects. Amberol audio, Loupe images, MPV video. Nautilus, Mission Center, Baobab, File Roller. Craft suite (`artcraft-*-bin` AUR packages: Gridcraft, Wordcraft, Photocraft, Deckcraft, PdfCraft).
-- **Environment/Theme**: `~/.config/environment.d/90-dms.conf` + Niri `environment` block (relogin required). BeautyLine icons, MesloLGS Nerd Font, Qt platform `xdgdesktopportal` (`qt6ct.conf` from DMS).
+- **Environment/Theme**: `~/.config/environment.d/90-dms.conf` only (no Niri `environment` block; relogin required). BeautyLine icons, MesloLGS Nerd Font, Qt platform `xdgdesktopportal` (`qt6ct.conf` from DMS).
 
 ---
 
