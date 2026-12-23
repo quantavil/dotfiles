@@ -1,7 +1,8 @@
 #!/bin/sh
-# One-shot cleanup after moving Storytold/ArtCraft Craft apps from mise to AUR.
-# Removes symlinks previously created by mise-craft-integrate and uninstalls the
-# old mise tools. Safe to run repeatedly.
+# One-shot cleanup after moving tools from mise to system packages: the Craft
+# apps (AUR), Gortex (AUR), agent-browser (repo), .NET SDK (repo) and Google
+# Workspace CLI (AUR). Removes legacy Craft symlinks and uninstalls the old
+# mise tools. Safe to run repeatedly.
 
 set -eu
 
@@ -71,11 +72,28 @@ for tool in \
     github:storytold/pdfcraft \
     github:storytold/photocraft \
     github:storytold/wordcraft \
-    github:storytold/deckcraft
+    github:storytold/deckcraft \
+    github:zzet/gortex \
+    github:vercel-labs/agent-browser \
+    dotnet \
+    npm:@googleworkspace/cli
 do
     mise uninstall --all "$tool" >/dev/null 2>&1 || true
 done
 mise reshim >/dev/null 2>&1 || true
+
+rm -f "$HOME/.local/libexec/agent-browser-skills-sync"
+if [ -x /usr/bin/dotnet ]; then
+    rm -rf "$HOME/.local/share/mise/dotnet-root"
+fi
+
+# Drop the older bun-global gws that would otherwise shadow /usr/bin/gws.
+if [ -x /usr/bin/gws ] && [ -L "$HOME/.bun/bin/gws" ]; then
+    if command -v bun >/dev/null 2>&1; then
+        bun remove -g @googleworkspace/cli >/dev/null 2>&1 || true
+    fi
+    [ -L "$HOME/.bun/bin/gws" ] && rm -f "$HOME/.bun/bin/gws"
+fi
 
 update-desktop-database "$HOME/.local/share/applications" >/dev/null 2>&1 || true
 update-mime-database "$HOME/.local/share/mime" >/dev/null 2>&1 || true

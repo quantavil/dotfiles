@@ -1,6 +1,7 @@
 7zip
 accountsservice
 adw-gtk-theme
+agent-browser
 alacritty
 alsa-firmware
 alsa-plugins
@@ -8,6 +9,8 @@ alsa-utils
 amberol
 android-tools
 archlinux-xdg-menu
+aspnet-runtime
+aspnet-targeting-pack
 awesome-terminal-fonts
 ayugram-desktop
 baobab
@@ -63,6 +66,7 @@ diffutils
 dmidecode
 dmraid
 dosfstools
+dotnet-sdk
 duf
 dux-gop
 dux-shell

@@ -7,6 +7,8 @@ artcraft-wordcraft-bin
 dnsglobe-bin
 dsearch-bin
 dux-greeter-bin
+googleworkspace-cli-bin
+gortex-bin
 hplip-plugin
 icu69-bin
 micyou-bin

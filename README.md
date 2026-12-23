@@ -66,7 +66,7 @@ pkg-sync             # apply
 ## Mise release tools
 
 `~/.config/mise/config.toml` is the single tool inventory, identical on both machines
-(`flutter`, `node`, `pnpm`, Codex CLI, CloakBrowser, agent-browser, gortex, .NET, five Craft apps). Add a GitHub release
+(`flutter`, `node`, `pnpm`, Codex CLI, CloakBrowser, `agy-swap`). Add a GitHub release
 with `mise use -g github:OWNER/REPO@latest` (some repositories need asset/layout
 options). Run `mise upgrade` to upgrade all configured tools, or
 `mise upgrade --dry-run` to check. Version ranges and exact pins are respected.
@@ -74,9 +74,9 @@ options). Run `mise upgrade` to upgrade all configured tools, or
 The enabled `mise-upgrade.timer` runs the same unfiltered upgrade command daily
 from the home directory. Future globally configured tools are included;
 project-only configuration elsewhere is outside this timer's scope.
-The desktop helper refreshes the five Craft apps' menu/icon integration;
-it does not download or choose updates. Other GUI apps may need separate desktop
-integration.
+The Craft suite is installed from AUR (`artcraft-*-bin`); Gortex, Google Workspace
+CLI, agent-browser and the .NET SDK are system packages. Other GUI apps may need
+separate desktop integration.
 
 After applying these dotfiles and installing the system package manifest:
 
@@ -87,7 +87,6 @@ systemctl --user start mise-upgrade.service
 systemctl --user enable --now mise-upgrade.timer
 ```
 
-Only configuration, units and the integration helper are tracked. Mise downloads,
-extracted binaries, generated desktop links/caches and integration state are not
-copied into the repository. The previous tar updater and app-specific update
-tasks/wrappers are retired.
+Only configuration and units are tracked. Mise downloads, extracted binaries,
+generated links/caches and integration state are not copied into the repository.
+The previous tar updater and app-specific update tasks/wrappers are retired.
