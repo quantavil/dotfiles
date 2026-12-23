@@ -1,4 +1,9 @@
 android-apktool-bin
+artcraft-deckcraft-bin
+artcraft-gridcraft-bin
+artcraft-pdfcraft-bin
+artcraft-photocraft-bin
+artcraft-wordcraft-bin
 dnsglobe-bin
 dsearch-bin
 dux-greeter-bin

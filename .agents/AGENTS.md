@@ -39,14 +39,14 @@ Guidance for AI agents operating on CachyOS (Niri + DankMaterialShell), managed 
 ## 4. System Defaults
 
 - **Shell/Terminal**: Fish (`~/.config/fish/`, user binaries via `conf.d/05-local-bin.fish`); Rio (`~/.config/rio/config.toml`, MesloLGS Nerd Font Mono, opacity handled by Niri).
-- **Apps**: Zen (`zen-browser-bin`) is the browser; CloakBrowser is the automation browser. Micro is `EDITOR`/`VISUAL`; VS Code for `.ipynb`/`.code-workspace` and code projects. Amberol audio, Loupe images, MPV video. Nautilus, Mission Center, Baobab, File Roller. Craft suite (Gridcraft, Wordcraft, Photocraft, Deckcraft, PdfCraft).
+- **Apps**: Zen (`zen-browser-bin`) is the browser; CloakBrowser is the automation browser. Micro is `EDITOR`/`VISUAL`; VS Code for `.ipynb`/`.code-workspace` and code projects. Amberol audio, Loupe images, MPV video. Nautilus, Mission Center, Baobab, File Roller. Craft suite (`artcraft-*-bin` AUR packages: Gridcraft, Wordcraft, Photocraft, Deckcraft, PdfCraft).
 - **Environment/Theme**: `~/.config/environment.d/90-dms.conf` + Niri `environment` block (relogin required). BeautyLine icons, MesloLGS Nerd Font, Qt platform `xdgdesktopportal` (`qt6ct.conf` from DMS).
 
 ---
 
 ## 5. Development Tools & Runtimes
 
-- **Mise** (`~/.config/mise/config.toml`): `flutter`, `node`, `pnpm`, `github:openai/codex`, `github:zzet/gortex`, `dotnet`, `pipx:cloakbrowser`, `github:vercel-labs/agent-browser` (skills sync hook), Craft suite (5 apps). Updates daily via `mise-upgrade.timer`.
+- **Mise** (`~/.config/mise/config.toml`): `flutter`, `node`, `pnpm`, `github:openai/codex`, `github:zzet/gortex`, `dotnet`, `pipx:cloakbrowser`, `github:vercel-labs/agent-browser` (skills sync hook), `github:aklkbqx/agy-swap`. Updates daily via `mise-upgrade.timer`.
 - **Browser Automation (CloakBrowser Pro 156)**: wrapper `~/.local/bin/cloakbrowser-chrome` runs the pro build with a persistent fingerprint seed. Free pro tier has **1 concurrent seat** shared by both machines; close sessions cleanly (a leaked seat clears in ~4 min). **Rule**: drive browsers only through `agent-browser` with its profile (`~/Documents/ALWAYS-USE-PROFILE`); never launch a browser binary directly (headless included) or with another `--user-data-dir`. Tell subagents the same; they must report failure instead of falling back. Run `agent-browser close` when finished. `~/.agent-browser/config.json` uses `cloakbrowser-chrome`, `--fingerprint-platform=windows`, and loads Bitwarden/Violentmonkey/uBlock Lite from `~/.local/share/bitwarden-cloak/` only when present.
 - **Android**: SDK at `~/Android/Sdk` (`adb` in `/usr/bin`, `emulator` in `~/.local/bin`, `sdkmanager` wrapper). `DITTO_GPU=auto` on both machines. Run with `systemd-run --user --collect --unit=ditto-emulator -- emulator -avd <name> ...`.
 - **ICEGATE Signing** (`icegate-sign`): repo `~/Documents/icegate-sign`, installed via `uv tool install ~/Documents/icegate-sign`. Signs BE, SB, TXT, XML, and PDF with the HYP2003 token (`2ccf:080a`) and vendor lib `libcastle_v2.so.1.0.0` in `~/.local/lib/hyp2003/`. `run_once_after_60-hyp2003-driver.sh` verifies `SHA256SUMS` and copies it only if absent; the vendor binary is never committed.

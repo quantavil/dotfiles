@@ -7,7 +7,6 @@ StartLimitBurst=3
 Type=oneshot
 WorkingDirectory=%h
 ExecStart=/usr/bin/mise -C %h -y upgrade
-ExecStartPost=%h/.local/libexec/mise-craft-integrate
 ExecStartPost=/usr/bin/update-desktop-database %h/.local/share/applications
 ExecStartPost=/usr/bin/update-mime-database %h/.local/share/mime
 ExecStartPost=/usr/bin/gtk-update-icon-cache -f -t %h/.local/share/icons/hicolor
