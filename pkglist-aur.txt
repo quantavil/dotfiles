@@ -15,7 +15,6 @@ micyou-bin
 misterdownloadmanager-bin
 nautilus-admin-gtk4
 nautilus-open-any-terminal
-openidea-bin
 qt6ct-kde
 rscode
 rustdesk-bin

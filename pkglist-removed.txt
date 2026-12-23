@@ -14,6 +14,7 @@ firefox
 greetd-dms-greeter-bin
 kensaku-bin
 noctalia
+openidea-bin
 orca-ide-bin
 penguin-mail-bin
 postgresql
