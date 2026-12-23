@@ -55,6 +55,7 @@ chezmoi
 chwd
 claude-code
 cmake
+cosmic-text-editor
 cpupower
 cryptsetup
 cups

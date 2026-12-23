@@ -25,6 +25,7 @@ window-rule {
     match app-id=r#"^org\.ladybird\.Ladybird$"#
     match app-id=r#"^code$"#
     match app-id=r#"^com\.microsoft\.VSCode$"#
+    match app-id=r#"^com\.rokartur\.rscode$"#
     match app-id=r#"^com\.t3tools\.T3Code$"#
     match app-id=r#"^t3code$"#
     match app-id=r#"^ghidra-Ghidra$"#

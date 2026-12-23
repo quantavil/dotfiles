@@ -32,14 +32,14 @@ Guidance for AI agents operating on CachyOS (Niri + DankMaterialShell), managed 
 - **Compositor**: Niri (`~/.config/niri/config.kdl`). `~/.config/niri/dms/` is generated — never hand-edit; user overrides go at the bottom of `config.kdl`.
 - **Window Rules**: Opaque by default; `opacity 0.88` + blur for Rio, Nautilus, Baobab, File Roller, pavucontrol, and DMS. Browsers, Loupe, editors, and OBS stay 100% opaque.
 - **Login**: `greetd` + `dux-greeter-bin` (`dms-greeter`) on Niri (`/etc/greetd/config.toml`, `/etc/greetd/niri/`). Sync with `sudo -u <user> env HOME=/home/<user> dms-greeter sync`, never via `pkexec`. Lock via DMS (PAM `/etc/pam.d/dankshell`).
-- **Keybinds**: `Mod+B` browser · `Mod+E` Nautilus · `Mod+Z` VS Code · `Shift+Print` OCR (`~/.local/bin/dms-ocr`) · `Mod+Alt+C` DMS color picker · `Mod+Shift+E` power menu.
+- **Keybinds**: `Mod+B` browser · `Mod+E` Nautilus · `Mod+Z` RSCode · `Shift+Print` OCR (`~/.local/bin/dms-ocr`) · `Mod+Alt+C` DMS color picker · `Mod+Shift+E` power menu.
 
 ---
 
 ## 4. System Defaults
 
 - **Shell/Terminal**: Fish (`~/.config/fish/`, user binaries via `conf.d/05-local-bin.fish`); Rio (`~/.config/rio/config.toml`, MesloLGS Nerd Font Mono, opacity handled by Niri).
-- **Apps**: Zen (`zen-browser-bin`) is the browser; CloakBrowser is the automation browser. Micro is `EDITOR`/`VISUAL`; VS Code for `.ipynb`/`.code-workspace` and code projects. Amberol audio, Loupe images, MPV video. Nautilus, Mission Center, Baobab, File Roller. Craft suite (`artcraft-*-bin` AUR packages: Gridcraft, Wordcraft, Photocraft, Deckcraft, PdfCraft).
+- **Apps**: Zen (`zen-browser-bin`) is the browser; CloakBrowser is the automation browser. Micro is `EDITOR`/`VISUAL`; COSMIC Text Editor (`cosmic-edit`) is the GUI default for text and source files; RSCode for `.ipynb`/`.code-workspace` and code projects (VS Code stays installed). Amberol audio, Loupe images, MPV video. Nautilus, Mission Center, Baobab, File Roller. Craft suite (`artcraft-*-bin` AUR packages: Gridcraft, Wordcraft, Photocraft, Deckcraft, PdfCraft).
 - **Environment/Theme**: `~/.config/environment.d/90-dms.conf` only (no Niri `environment` block; relogin required). BeautyLine icons, MesloLGS Nerd Font, Qt platform `xdgdesktopportal` (`qt6ct.conf` from DMS).
 
 ---
