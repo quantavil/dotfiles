@@ -32,9 +32,8 @@ save)
 	trap 'rm -f -- "$out.part"' EXIT
 	# caches rebuild themselves and are most of the size
 	tar -C "$share" -cz \
-		--exclude='Cache' --exclude='Code Cache' --exclude='CacheStorage' \
-		--exclude='*Cache' --exclude='BrowserMetrics' --exclude='Singleton*' \
-		--exclude='DevToolsActivePort' \
+		--exclude='*Cache' --exclude='CacheStorage' --exclude='BrowserMetrics' \
+		--exclude='Singleton*' --exclude='DevToolsActivePort' \
 		"${present[@]}" | gpg --symmetric --cipher-algo AES256 -o "$out.part"
 	mv -- "$out.part" "$out"
 	echo "Saved $out ($(du -h -- "$out" | cut -f1))"
@@ -48,8 +47,8 @@ restore)
 	gpg --decrypt -- "$2" | tar -C "$tmp" -xz
 	stamp=$(date +%Y%m%d-%H%M%S)
 	for item in "${items[@]}"; do
-		[[ -e $tmp/$item || -L $tmp/$item ]] || continue
-		if [[ -e $share/$item || -L $share/$item ]]; then
+		[[ -e $tmp/$item ]] || continue
+		if [[ -e $share/$item ]]; then
 			mv -- "$share/$item" "$share/$item.bak-$stamp"
 			echo "Kept the old copy at $share/$item.bak-$stamp"
 		fi

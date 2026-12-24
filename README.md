@@ -43,12 +43,12 @@ pkg-sync --dry-run   # preview, then: pkg-sync
 
 - **Compositor:** Niri (`~/.config/niri/config.kdl`) — opaque windows by default, with selected apps using `opacity 0.88` and blur
 - **Default terminal:** Rio (`~/.config/rio/config.toml`, MesloLGS Nerd Font Mono, opacity delegated to Niri); Alacritty config also tracked
-- **Shell:** Fish (login shell; `.bashrc`/`.zshrc` no longer managed)
+- **Shell:** Fish (login shell)
 - **Shell Extensions & Themes:** DankMaterialShell settings (`~/.config/dms/settings.json`)
 - **Desktop & Theme Integration:** BeautyLine icons (Qt + GTK), MesloLGS Nerd Font (Qt + GTK), Qt6ct (`qt6ct.conf`), XDG user dirs, `environment.d`, `xdg-terminals.list`
 - **Shims & Utilities:** `~/.local/bin/` (`cloakbrowser-chrome`, `default-browser`, `browser-profile`, `dms-ocr`, `nautilus`, `nautilus-print-pdf`, `pkg-sync`)
 - **App Defaults:** MIME defaults via `run_onchange` script (`mimeapps.list` itself is app-generated and untracked), MPV, Navi
-- **Automation browsers:** `agent-browser` uses a clean Chromium by default; `--config ~/.agent-browser/cloak.json` uses CloakBrowser with the saved logins. `browser-profile save` / `restore` moves those logins and the unpacked extensions between machines in an encrypted archive; neither is stored in git.
+- **Automation browsers:** `agent-browser` uses a clean Chromium by default; `--config ~/.agent-browser/cloak.json` uses CloakBrowser with the saved logins; sign in through the **CloakBrowser (sign in)** launcher. `browser-profile save` / `restore` moves those logins and the unpacked extensions between machines in an encrypted archive; neither is stored in git.
 - **Documentation & Rules:** `AGENTS.md`
 - **Package Manifests:** `pkglist-pacman.txt`, `pkglist-aur.txt` (shared baseline) and `pkglist-gpu-nvidia.txt` and `pkglist-intel-igpu.txt` (GPU drivers, chosen by `pkg-sync` from `lspci`), plus `pkglist-flatpak.txt` and `pkglist-removed.txt` (tombstones); all manually maintained and applied by `pkg-sync` on `chezmoi update`
 

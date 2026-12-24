@@ -18,15 +18,8 @@ trap 'rm -rf "$tmp"' EXIT
 
 if git clone --depth 1 -q https://github.com/quantavil/windows-11-fonts.git "$tmp/src" 2>/dev/null; then
     mkdir -p "$dest"
-    count=0
-    find "$tmp/src" -type f \( -iname '*.ttf' -o -iname '*.ttc' -o -iname '*.otf' \) -print0 |
-        while IFS= read -r -d '' font; do
-            name=$(basename "$font")
-            if [ ! -f "$dest/$name" ]; then
-                cp "$font" "$dest/"
-                count=$((count + 1))
-            fi
-        done
+    find "$tmp/src" -type f \( -iname '*.ttf' -o -iname '*.ttc' -o -iname '*.otf' \) \
+        -exec cp --update=none -t "$dest" {} +
     fc-cache -f >/dev/null 2>&1 || true
     echo "ms-fonts: installed to $dest"
 else
