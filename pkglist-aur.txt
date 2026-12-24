@@ -5,7 +5,6 @@ artcraft-pdfcraft-bin
 artcraft-photocraft-bin
 artcraft-wordcraft-bin
 dnsglobe-bin
-dsearch-bin
 dux-greeter-bin
 googleworkspace-cli-bin
 gortex-bin

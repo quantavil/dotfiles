@@ -72,6 +72,7 @@ dux-edit
 dux-files
 dux-gop
 dux-icons
+dux-search
 dux-shell
 e2fsprogs
 efibootmgr

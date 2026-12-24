@@ -35,3 +35,4 @@ nautilus-open-any-terminal
 nautilus-python
 sushi
 quickshell
+dsearch-bin
