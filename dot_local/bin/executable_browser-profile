@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Save or restore the logged-in browser: CloakBrowser profile and its extensions.
+# The archive holds live logins, so it is always encrypted with a passphrase.
+set -euo pipefail
+umask 077
+
+usage() {
+	echo "usage: browser-profile save [FILE] | restore FILE" >&2
+	exit 2
+}
+
+share="$HOME/.local/share"
+profile=agent-browser/profile
+# extension data is keyed to these paths, so they must come back unchanged
+items=("$profile" cloak-extensions)
+export GPG_TTY="${GPG_TTY:-$(tty || true)}"
+
+if pgrep -f -- "--user-data-dir=$share/$profile" >/dev/null; then
+	echo "The browser is using the profile. Close it first (agent-browser close)." >&2
+	exit 1
+fi
+
+case "${1:-}" in
+save)
+	[[ -d $share/$profile ]] || { echo "No profile at $share/$profile" >&2; exit 1; }
+	out=$(realpath -m -- "${2:-$HOME/browser-profile-$(date +%F).tar.gz.gpg}")
+	[[ ! -e $out ]] || { echo "$out already exists" >&2; exit 1; }
+	present=()
+	for item in "${items[@]}"; do
+		[[ ! -e $share/$item ]] || present+=("$item")
+	done
+	trap 'rm -f -- "$out.part"' EXIT
+	# caches rebuild themselves and are most of the size
+	tar -C "$share" -cz \
+		--exclude='Cache' --exclude='Code Cache' --exclude='CacheStorage' \
+		--exclude='*Cache' --exclude='BrowserMetrics' --exclude='Singleton*' \
+		--exclude='DevToolsActivePort' \
+		"${present[@]}" | gpg --symmetric --cipher-algo AES256 -o "$out.part"
+	mv -- "$out.part" "$out"
+	echo "Saved $out ($(du -h -- "$out" | cut -f1))"
+	;;
+restore)
+	[[ -f ${2:-} ]] || usage
+	mkdir -p "$share"
+	tmp=$(mktemp -d -p "$share")
+	trap 'rm -rf -- "$tmp"' EXIT
+	# unpack first: a wrong passphrase must leave the current profile alone
+	gpg --decrypt -- "$2" | tar -C "$tmp" -xz
+	stamp=$(date +%Y%m%d-%H%M%S)
+	for item in "${items[@]}"; do
+		[[ -e $tmp/$item || -L $tmp/$item ]] || continue
+		if [[ -e $share/$item || -L $share/$item ]]; then
+			mv -- "$share/$item" "$share/$item.bak-$stamp"
+			echo "Kept the old copy at $share/$item.bak-$stamp"
+		fi
+		mkdir -p "$(dirname -- "$share/$item")"
+		mv -- "$tmp/$item" "$share/$item"
+	done
+	echo "Restored. Now run: chezmoi apply ~/.agent-browser"
+	;;
+*) usage ;;
+esac

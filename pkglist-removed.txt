@@ -5,7 +5,6 @@ adguardhome
 anydesk-bin
 bind
 chatgpt-desktop-bin
-chromium
 claude-desktop
 copyparty
 dnsmasq

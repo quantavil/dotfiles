@@ -22,6 +22,7 @@ window-rule {
 // Auto-floated child dialogs and popups are excluded so they keep their natural size.
 window-rule {
     match app-id=r#"^chromium-browser$"#
+    match app-id=r#"^chromium$"#
     match app-id=r#"^org\.ladybird\.Ladybird$"#
     match app-id=r#"^code$"#
     match app-id=r#"^com\.microsoft\.VSCode$"#

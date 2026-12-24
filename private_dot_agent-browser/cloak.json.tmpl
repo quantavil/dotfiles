@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-browser.dev/schema.json",
+  "executablePath": "{{ .chezmoi.homeDir }}/.local/bin/cloakbrowser-chrome",
+  "profile": "{{ .chezmoi.homeDir }}/.local/share/agent-browser/profile",
+  "args": "--fingerprint-platform=windows"{{ if stat (print .chezmoi.homeDir "/.local/share/cloak-extensions") }},
+  "extensions": [
+    "{{ .chezmoi.homeDir }}/.local/share/cloak-extensions/bitwarden",
+    "{{ .chezmoi.homeDir }}/.local/share/cloak-extensions/violentmonkey",
+    "{{ .chezmoi.homeDir }}/.local/share/cloak-extensions/ublock-origin-lite"
+  ]{{ end }}
+}

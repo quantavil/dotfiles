@@ -46,9 +46,9 @@ pkg-sync --dry-run   # preview, then: pkg-sync
 - **Shell:** Fish (login shell; `.bashrc`/`.zshrc` no longer managed)
 - **Shell Extensions & Themes:** DankMaterialShell settings (`~/.config/dms/settings.json`)
 - **Desktop & Theme Integration:** BeautyLine icons (Qt + GTK), MesloLGS Nerd Font (Qt + GTK), Qt6ct (`qt6ct.conf`), XDG user dirs, `environment.d`, `xdg-terminals.list`
-- **Shims & Utilities:** `~/.local/bin/` (`cloakbrowser-chrome`, `default-browser`, `dms-ocr`, `nautilus`, `nautilus-print-pdf`, `pkg-sync`)
+- **Shims & Utilities:** `~/.local/bin/` (`cloakbrowser-chrome`, `default-browser`, `browser-profile`, `dms-ocr`, `nautilus`, `nautilus-print-pdf`, `pkg-sync`)
 - **App Defaults:** MIME defaults via `run_onchange` script (`mimeapps.list` itself is app-generated and untracked), MPV, Navi
-- **CloakBrowser (both machines):** Agent profile at `~/Documents/ALWAYS-USE-PROFILE`; unpacked Bitwarden, Violentmonkey and uBlock Origin Lite are in `~/.local/share/cloak-extensions/` (also accessible via the `bitwarden-cloak` symlink). These local files are not included.
+- **Automation browsers:** `agent-browser` uses a clean Chromium by default; `--config ~/.agent-browser/cloak.json` uses CloakBrowser with the saved logins. `browser-profile save` / `restore` moves those logins and the unpacked extensions between machines in an encrypted archive; neither is stored in git.
 - **Documentation & Rules:** `AGENTS.md`
 - **Package Manifests:** `pkglist-pacman.txt`, `pkglist-aur.txt` (shared baseline) and `pkglist-gpu-nvidia.txt` and `pkglist-intel-igpu.txt` (GPU drivers, chosen by `pkg-sync` from `lspci`), plus `pkglist-flatpak.txt` and `pkglist-removed.txt` (tombstones); all manually maintained and applied by `pkg-sync` on `chezmoi update`
 

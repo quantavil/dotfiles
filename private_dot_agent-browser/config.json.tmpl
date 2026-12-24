@@ -1,12 +1,4 @@
 {
   "$schema": "https://agent-browser.dev/schema.json",
-  "executablePath": "/home/quantavil/.local/bin/cloakbrowser-chrome",
-  "headed": true,
-  "profile": "/home/quantavil/Documents/ALWAYS-USE-PROFILE",
-  "args": "--fingerprint-platform=windows"{{ if stat (print .chezmoi.homeDir "/.local/share/bitwarden-cloak") }},
-  "extensions": [
-    "/home/quantavil/.local/share/bitwarden-cloak/bitwarden",
-    "/home/quantavil/.local/share/bitwarden-cloak/violentmonkey",
-    "/home/quantavil/.local/share/bitwarden-cloak/ublock-origin-lite"
-  ]{{ end }}
+  "executablePath": "/usr/bin/chromium"
 }
