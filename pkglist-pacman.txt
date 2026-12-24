@@ -222,7 +222,6 @@ snapper
 sniffnet
 sof-firmware
 sudo
-sushi
 sysfsutils
 tailscale
 tesseract
