@@ -34,3 +34,4 @@ nautilus-image-converter
 nautilus-open-any-terminal
 nautilus-python
 sushi
+quickshell

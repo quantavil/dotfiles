@@ -8,12 +8,11 @@ Guidance for AI agents operating on CachyOS (Niri + DankMaterialShell), managed 
 
 ## 1. Core Operating Principles
 
-- **100% Mirroring**: Both machines share configs, keybinds, themes, window rules, tools, and scripts. Never delete or unmanage a tool because it is inactive on the current machine.
-- **Always Pre-Sync**: `git pull --rebase` or `chezmoi update` before any dotfile edit.
-- **Templates Over Deletion**: Machine differences go in Go templates (`.tmpl`, `{{ if eq .role "desktop" }}`). Never `git rm` shared tools. The only allowed `.role` uses are `networkPreference` and the battery widget in `dot_config/dms/settings.json.tmpl`; anything else optional is gated on presence (`stat`), never role. Audit with `grep -rn '\.role' ~/.local/share/chezmoi --exclude-dir=.git`.
-- **Role Detection**: Hardware only, never hostname. Desktop = chassis type 3, no `BAT*` in `/sys/class/power_supply/`, Nvidia GPU (`lspci | grep -qi nvidia`). Laptop = chassis 9/10, `BAT*` present, Intel iGPU only. Stored as `[data] role` in untracked `~/.config/chezmoi/chezmoi.toml`.
-- **Package Sync**: The chezmoi lists are the source of truth: `pkglist-pacman.txt`, `pkglist-aur.txt`, `pkglist-flatpak.txt`, hardware lists (`pkglist-gpu-nvidia.txt`, `pkglist-intel-igpu.txt`), and `pkglist-removed.txt` (tombstones). Install → add to the matching list. Uninstall → delete from its list **and** tombstone it so the other machine removes it. Commit and push in the same task. `run_onchange_after_55-pkg-sync` applies lists on `chezmoi update` (root via `pkexec`, AUR via `shelly`); only tombstoned names are ever removed. `pkg-sync --dry-run` previews, `pkg-sync --audit` shows installed-but-unlisted drift (never auto-write lists). Never auto-generate lists via hooks. Prune tombstones once both machines have applied them.
-- **Untracked Runtime Drift**: Never commit or alter app-generated state: `.config/kdeglobals`, `.config/shelly/settings.json`, and DMS JSON other than `settings.json.tmpl`. DMS rewrites its `settings.json` at runtime, so check `chezmoi diff` before applying it.
+- **100% Mirroring**: both machines share configs, keybinds, themes, rules, tools and scripts. Never delete or unmanage a tool because it is inactive on this machine.
+- **Pre-Sync**: `git pull --rebase` or `chezmoi update` before any dotfile edit.
+- **Templates Over Deletion**: machine differences go in `.tmpl` files. `.role` is allowed only for `networkPreference` and the battery widget in `dot_config/dms/settings.json.tmpl`; gate anything else on presence (`stat`). `.role` is `[data] role` in the untracked `chezmoi.toml`, detected from hardware, never hostname.
+- **Package Sync**: `pkglist-*.txt` are the source of truth. Install → add to the matching list. Uninstall → delete from its list **and** add to `pkglist-removed.txt` (tombstones, the only names ever removed). Commit and push in the same task. `chezmoi update` applies them; preview with `pkg-sync --dry-run`, check drift with `pkg-sync --audit`. Never auto-generate lists. Prune tombstones once both machines applied them.
+- **Runtime Drift**: never commit or alter app-generated state (`kdeglobals`, `shelly/settings.json`, DMS JSON other than `settings.json.tmpl`). Check `chezmoi diff` before applying: DMS rewrites `settings.json` at runtime.
 
 ---
 
@@ -29,18 +28,18 @@ Guidance for AI agents operating on CachyOS (Niri + DankMaterialShell), managed 
 
 ## 3. Desktop Session (Niri + DMS)
 
-- **Compositor**: Niri (`~/.config/niri/config.kdl`). `~/.config/niri/dms/` is generated — never hand-edit; user overrides go at the bottom of `config.kdl`.
-- **Window Rules**: Opaque by default; `opacity 0.88` + blur for Rio, Dux Files, Baobab, File Roller, pavucontrol, and DMS. Browsers, Loupe, editors, and OBS stay 100% opaque.
+- **Compositor**: Niri (`~/.config/niri/config.kdl`). `niri/dms/` is generated, never hand-edit; put overrides at the bottom of `config.kdl`.
+- **Window Rules**: opaque by default; translucency only for the apps listed in `config.kdl`.
 - **Login**: `greetd` + `dux-greeter-bin` (`dms-greeter`) on Niri (`/etc/greetd/config.toml`, `/etc/greetd/niri/`). Sync with `sudo -u <user> env HOME=/home/<user> dms-greeter sync`, never via `pkexec`. Lock via DMS (PAM `/etc/pam.d/dankshell`).
-- **Keybinds**: `Mod+B` browser · `Mod+E` Dux Files · `Mod+Z` RSCode · `Print` screenshot with drawing · `Shift+Print` OCR (`~/.local/bin/dms-ocr`) · `Mod+Alt+C` DMS color picker · `Mod+Shift+E` power menu.
+- **Keybinds**: in `config.kdl`; check there and `niri/dms/binds.kdl` before adding one.
 
 ---
 
 ## 4. System Defaults
 
-- **Shell/Terminal**: Fish (`~/.config/fish/`, user binaries via `conf.d/05-local-bin.fish`); Rio (`~/.config/rio/config.toml`, MesloLGS Nerd Font Mono, opacity handled by Niri).
-- **Apps**: Zen (`zen-browser-bin`) is the browser; Chromium and CloakBrowser are for automation (see §5). Micro is `EDITOR`/`VISUAL`; Dux Files (`dfiles`) and Dux Edit (`dedit`) are the defaults for folders and text/source files (`nautilus` stays installed, hidden, only because `xdg-desktop-portal-gnome` needs it); RSCode for `.ipynb`/`.code-workspace` and code projects (VS Code stays installed). Amberol audio, Loupe images, MPV video. Mission Center, Baobab, File Roller. Craft suite (`artcraft-*-bin` AUR packages: Gridcraft, Wordcraft, Photocraft, Deckcraft, PdfCraft).
-- **Environment/Theme**: `~/.config/environment.d/90-dms.conf` only (no Niri `environment` block; relogin required). Dux Icons (set by DMS), MesloLGS Nerd Font, Qt platform `xdgdesktopportal` (`qt6ct.conf` from DMS).
+- **Shell/Terminal**: Fish, Rio.
+- **Apps**: Zen browser; Micro is `EDITOR`/`VISUAL`; Dux Files and Dux Edit for folders and text; RSCode for code projects and notebooks. MIME defaults live in `run_onchange_after_50-mime-defaults.sh.tmpl`. `nautilus` stays installed but hidden: `xdg-desktop-portal-gnome` needs it.
+- **Theme**: env only in `~/.config/environment.d/90-dms.conf` (no Niri `environment` block; relogin required). Icons, colors and `qt6ct.conf` are set by DMS.
 
 ---
 
