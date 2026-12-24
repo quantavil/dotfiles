@@ -30,17 +30,17 @@ Guidance for AI agents operating on CachyOS (Niri + DankMaterialShell), managed 
 ## 3. Desktop Session (Niri + DMS)
 
 - **Compositor**: Niri (`~/.config/niri/config.kdl`). `~/.config/niri/dms/` is generated — never hand-edit; user overrides go at the bottom of `config.kdl`.
-- **Window Rules**: Opaque by default; `opacity 0.88` + blur for Rio, Dux Files, Nautilus, Baobab, File Roller, pavucontrol, and DMS. Browsers, Loupe, editors, and OBS stay 100% opaque.
+- **Window Rules**: Opaque by default; `opacity 0.88` + blur for Rio, Dux Files, Baobab, File Roller, pavucontrol, and DMS. Browsers, Loupe, editors, and OBS stay 100% opaque.
 - **Login**: `greetd` + `dux-greeter-bin` (`dms-greeter`) on Niri (`/etc/greetd/config.toml`, `/etc/greetd/niri/`). Sync with `sudo -u <user> env HOME=/home/<user> dms-greeter sync`, never via `pkexec`. Lock via DMS (PAM `/etc/pam.d/dankshell`).
-- **Keybinds**: `Mod+B` browser · `Mod+E` Dux Files · `Mod+Z` RSCode · `Shift+Print` OCR (`~/.local/bin/dms-ocr`) · `Mod+Alt+C` DMS color picker · `Mod+Shift+E` power menu.
+- **Keybinds**: `Mod+B` browser · `Mod+E` Dux Files · `Mod+Z` RSCode · `Print` screenshot with drawing · `Shift+Print` OCR (`~/.local/bin/dms-ocr`) · `Mod+Alt+C` DMS color picker · `Mod+Shift+E` power menu.
 
 ---
 
 ## 4. System Defaults
 
 - **Shell/Terminal**: Fish (`~/.config/fish/`, user binaries via `conf.d/05-local-bin.fish`); Rio (`~/.config/rio/config.toml`, MesloLGS Nerd Font Mono, opacity handled by Niri).
-- **Apps**: Zen (`zen-browser-bin`) is the browser; Chromium and CloakBrowser are for automation (see §5). Micro is `EDITOR`/`VISUAL`; Dux Files (`dfiles`) and Dux Edit (`dedit`) are the defaults for folders and text/source files (Nautilus and COSMIC Edit stay installed until the user says to remove them); RSCode for `.ipynb`/`.code-workspace` and code projects (VS Code stays installed). Amberol audio, Loupe images, MPV video. Mission Center, Baobab, File Roller. Craft suite (`artcraft-*-bin` AUR packages: Gridcraft, Wordcraft, Photocraft, Deckcraft, PdfCraft).
-- **Environment/Theme**: `~/.config/environment.d/90-dms.conf` only (no Niri `environment` block; relogin required). Dux Icons (set by DMS; BeautyLine stays installed), MesloLGS Nerd Font, Qt platform `xdgdesktopportal` (`qt6ct.conf` from DMS).
+- **Apps**: Zen (`zen-browser-bin`) is the browser; Chromium and CloakBrowser are for automation (see §5). Micro is `EDITOR`/`VISUAL`; Dux Files (`dfiles`) and Dux Edit (`dedit`) are the defaults for folders and text/source files (`nautilus` stays installed, hidden, only because `xdg-desktop-portal-gnome` needs it); RSCode for `.ipynb`/`.code-workspace` and code projects (VS Code stays installed). Amberol audio, Loupe images, MPV video. Mission Center, Baobab, File Roller. Craft suite (`artcraft-*-bin` AUR packages: Gridcraft, Wordcraft, Photocraft, Deckcraft, PdfCraft).
+- **Environment/Theme**: `~/.config/environment.d/90-dms.conf` only (no Niri `environment` block; relogin required). Dux Icons (set by DMS), MesloLGS Nerd Font, Qt platform `xdgdesktopportal` (`qt6ct.conf` from DMS).
 
 ---
 
@@ -64,7 +64,7 @@ Guidance for AI agents operating on CachyOS (Niri + DankMaterialShell), managed 
 
 - **Privilege Elevation**: `pkexec` with full binary paths for short interactive actions; mode-700 `SUDO_ASKPASS` under `/tmp/opencode` for long headless pacman runs. Never NOPASSWD or weaker Polkit.
 - **Dux Greeter**: never `pkexec dms-greeter` (`$HOME` resolves to `/root` and breaks the cache).
-- **No Network Symlinks in `$HOME`**: no symlinks to CIFS/NFS mounts in `~` (e.g. `~/Windows-E`); use `smb://` in GVfs/Nautilus, or sleeping hosts freeze the kernel.
+- **No Network Symlinks in `$HOME`**: no symlinks to CIFS/NFS mounts in `~` (e.g. `~/Windows-E`); use `smb://` in GVfs/Dux Files, or sleeping hosts freeze the kernel.
 - **IPv6**: Airtel IPv6 drops packets to PyPI/curl; keep IPv4 precedence in `/etc/gai.conf` (`precedence ::ffff:0:0/96 100`).
 - **Ozone Warning**: `'--ozone-platform=wayland' is not compatible with Vulkan` on Nvidia is harmless; GL fallback is normal.
 

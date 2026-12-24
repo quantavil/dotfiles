@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Files (hidden)
+Exec=dfiles show
+NoDisplay=true

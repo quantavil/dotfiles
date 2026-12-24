@@ -26,3 +26,11 @@ vivaldi-ffmpeg-codecs
 vlc-plugins-all
 youwee-bin
 zed
+beautyline
+cosmic-text-editor
+luciole
+nautilus-admin-gtk4
+nautilus-image-converter
+nautilus-open-any-terminal
+nautilus-python
+sushi

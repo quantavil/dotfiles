@@ -1,1 +1,7 @@
 .config/fish/conf.d/ditto.fish
+.local/share/nautilus-python/extensions/copy_file_path.py
+.local/share/nautilus-python/extensions/literal_run_script_in_terminal.py
+.local/share/nautilus-python/extensions/print_pdf.py
+.local/share/nautilus-python/extensions/remember_last_dir.py
+.local/bin/nautilus
+.local/bin/nautilus-print-pdf

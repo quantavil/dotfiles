@@ -13,8 +13,6 @@ hplip-plugin
 icu69-bin
 micyou-bin
 misterdownloadmanager-bin
-nautilus-admin-gtk4
-nautilus-open-any-terminal
 qt6ct-kde
 rscode
 rustdesk-bin

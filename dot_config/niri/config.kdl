@@ -133,7 +133,6 @@ window-rule {
 // Browsers, editors, office/PDF/text, media and auth prompts stay opaque.
 window-rule {
     match app-id="^rio$"
-    match app-id=r#"^org\.gnome\.Nautilus$"#
     match app-id=r#"^dev\.duxlabs\.files$"#
     match app-id=r#"^org\.gnome\.baobab$"#
     match app-id=r#"^org\.gnome\.FileRoller$"#
@@ -182,6 +181,7 @@ binds {
     Mod+E hotkey-overlay-title="Open File Manager" { spawn "dfiles" "show"; }
     Mod+Z hotkey-overlay-title="Open RSCode" { spawn "rscode"; }
     Shift+Print hotkey-overlay-title="OCR: Region to Clipboard" { spawn "dms-ocr"; }
+    Print hotkey-overlay-title="Screenshot: Region + Draw" { spawn "dms" "screenshot" "--annotate"; }
 
     // Color picker
     Mod+Alt+C hotkey-overlay-title="Color Picker" { spawn "dms" "ipc" "call" "color-picker" "openColor"; }
