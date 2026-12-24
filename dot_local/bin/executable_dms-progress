@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Show script progress on the DMS dot. Status only: never changes a command's result.
+#   dms-progress run <id> <title> -- command...
+#   dms-progress start|done|fail <id> <title>
+# <title> is plain text without quotes or backslashes.
+
+publish() { # id, JSON payload
+  command -v dms >/dev/null 2>&1 && timeout 3 dms ipc call islandActivity publish scripts "$1" "$2" >/dev/null 2>&1
+  return 0
+}
+start() { publish "$1" "{\"title\":\"$2\",\"icon\":\"sync\",\"iconAnimation\":\"spin\",\"persistent\":true}"; }
+ok() { publish "$1" "{\"title\":\"$2: done\",\"icon\":\"check_circle\",\"duration\":5000,\"announce\":true}"; }
+# A failure stays on the dot until dismissed.
+fail() { publish "$1" "{\"title\":\"$2: failed\",\"icon\":\"error\",\"severity\":\"error\",\"persistent\":true,\"dismissible\":true,\"announce\":true}"; }
+
+case "${1:-}" in
+  start) start "$2" "$3" ;;
+  done) ok "$2" "$3" ;;
+  fail) fail "$2" "$3" ;;
+  run)
+    id=$2 title=$3
+    shift 4
+    start "$id" "$title"
+    "$@"
+    rc=$?
+    if [ "$rc" -eq 0 ]; then ok "$id" "$title"; else fail "$id" "$title"; fi
+    exit "$rc"
+    ;;
+  *) echo "usage: dms-progress run <id> <title> -- cmd... | start|done|fail <id> <title>" >&2; exit 2 ;;
+esac

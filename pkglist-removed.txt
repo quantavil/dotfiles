@@ -36,3 +36,4 @@ nautilus-python
 sushi
 quickshell
 dsearch-bin
+dux-greeter-bin

@@ -30,7 +30,8 @@ Guidance for AI agents operating on CachyOS (Niri + DankMaterialShell), managed 
 
 - **Compositor**: Niri (`~/.config/niri/config.kdl`). `niri/dms/` is generated, never hand-edit; put overrides at the bottom of `config.kdl`.
 - **Window Rules**: opaque by default; translucency only for the apps listed in `config.kdl`.
-- **Login**: `greetd` + `dux-greeter-bin` (`dms-greeter`) on Niri (`/etc/greetd/config.toml`, `/etc/greetd/niri/`). Sync with `sudo -u <user> env HOME=/home/<user> dms-greeter sync`, never via `pkexec`. Lock via DMS (PAM `/etc/pam.d/dankshell`).
+- **Login**: `greetd` + `dux-greeter` (`dms-greeter`) on Niri (`/etc/greetd/config.toml`, `/etc/greetd/niri/`). Sync with `sudo -u <user> env HOME=/home/<user> dms-greeter sync`, never via `pkexec`. Lock via DMS (PAM `/etc/pam.d/dankshell`).
+- **Progress**: scripts report on the DMS dot with `dms-progress` (status only; the dot takes no notifications, OSDs or shortcuts).
 - **Keybinds**: in `config.kdl`; check there and `niri/dms/binds.kdl` before adding one.
 
 ---

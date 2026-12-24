@@ -181,6 +181,8 @@ binds {
     Mod+E hotkey-overlay-title="Open File Manager" { spawn "dfiles" "show"; }
     Mod+Z hotkey-overlay-title="Open RSCode" { spawn "rscode"; }
     Shift+Print hotkey-overlay-title="OCR: Region to Clipboard" { spawn "dms-ocr"; }
+    Mod+D hotkey-overlay-title="Draw on Screen" { spawn "dms" "ipc" "call" "annotate" "toggle"; }
+    Mod+Shift+D hotkey-overlay-title="Draw on Screen: Click-through" { spawn "dms" "ipc" "call" "annotate" "passthrough"; }
     Print hotkey-overlay-title="Screenshot: Region + Draw" { spawn "dms" "screenshot" "--annotate"; }
 
     // Color picker

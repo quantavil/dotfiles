@@ -68,6 +68,8 @@ dmraid
 dosfstools
 dotnet-sdk
 duf
+dux-calendar
+dux-greeter
 dux-edit
 dux-files
 dux-gop
