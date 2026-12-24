@@ -70,7 +70,10 @@ dmraid
 dosfstools
 dotnet-sdk
 duf
+dux-edit
+dux-files
 dux-gop
+dux-icons
 dux-shell
 e2fsprogs
 efibootmgr

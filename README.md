@@ -45,7 +45,7 @@ pkg-sync --dry-run   # preview, then: pkg-sync
 - **Default terminal:** Rio (`~/.config/rio/config.toml`, MesloLGS Nerd Font Mono, opacity delegated to Niri); Alacritty config also tracked
 - **Shell:** Fish (login shell)
 - **Shell Extensions & Themes:** DankMaterialShell settings (`~/.config/dms/settings.json`)
-- **Desktop & Theme Integration:** BeautyLine icons (Qt + GTK), MesloLGS Nerd Font (Qt + GTK), Qt6ct (`qt6ct.conf`), XDG user dirs, `environment.d`, `xdg-terminals.list`
+- **Desktop & Theme Integration:** Dux Icons via DMS (Qt + GTK), MesloLGS Nerd Font (Qt + GTK), Qt6ct (`qt6ct.conf`), XDG user dirs, `environment.d`, `xdg-terminals.list`
 - **Shims & Utilities:** `~/.local/bin/` (`cloakbrowser-chrome`, `default-browser`, `browser-profile`, `dms-ocr`, `nautilus`, `nautilus-print-pdf`, `pkg-sync`)
 - **App Defaults:** MIME defaults via `run_onchange` script (`mimeapps.list` itself is app-generated and untracked), MPV, Navi
 - **Automation browsers:** `agent-browser` uses a clean Chromium by default; `--config ~/.agent-browser/cloak.json` uses CloakBrowser with the saved logins; sign in through the **CloakBrowser (sign in)** launcher. `browser-profile save` / `restore` moves those logins and the unpacked extensions between machines in an encrypted archive; neither is stored in git.
