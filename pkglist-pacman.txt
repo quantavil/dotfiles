@@ -23,7 +23,6 @@ bluez-hid2hci
 bluez-libs
 bluez-obex
 bluez-utils
-btop
 btrfs-assistant
 btrfs-progs
 bun
@@ -94,7 +93,6 @@ fzf
 ghidra
 git
 github-cli
-glances
 gpu-screen-recorder
 greetd
 gst-libav

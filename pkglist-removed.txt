@@ -37,3 +37,5 @@ sushi
 quickshell
 dsearch-bin
 dux-greeter-bin
+btop
+glances
