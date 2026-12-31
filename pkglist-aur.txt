@@ -9,6 +9,8 @@ googleworkspace-cli-bin
 gortex-bin
 hplip-plugin
 icu69-bin
+kiri-bin
+kiri-ui-bin
 micyou-bin
 misterdownloadmanager-bin
 qt6ct-kde
