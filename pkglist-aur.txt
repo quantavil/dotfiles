@@ -18,4 +18,3 @@ rscode
 rustdesk-bin
 t3code-bin
 universal-android-debloater-bin
-visual-studio-code-bin

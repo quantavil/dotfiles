@@ -5,7 +5,7 @@ margin = [12]
 scrollback-history-limit = 10000
 confirm-before-quit = false
 hide-mouse-cursor-when-typing = true
-copy-on-select = true
+copy-on-select = "both"
 draw-bold-text-with-light-colors = false
 
 [fonts]

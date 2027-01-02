@@ -39,3 +39,4 @@ dsearch-bin
 dux-greeter-bin
 btop
 glances
+visual-studio-code-bin
